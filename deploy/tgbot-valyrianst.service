@@ -1,0 +1,25 @@
+[Unit]
+Description=Telegram diagnostic bot @tgBOTvalyrianst_bot
+Documentation=https://github.com/SiteCraftorCPP/tgBOT-valyrianst
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+User=tgbot
+Group=tgbot
+WorkingDirectory=/opt/tgBOT-valyrianst
+EnvironmentFile=/opt/tgBOT-valyrianst/.env
+ExecStart=/opt/tgBOT-valyrianst/.venv/bin/python bot.py
+Restart=on-failure
+RestartSec=10
+# Не запускать второй экземпляр, пока предыдущий останавливается
+TimeoutStopSec=30
+KillMode=mixed
+
+# Безопасность (минимальный набор)
+NoNewPrivileges=true
+PrivateTmp=true
+
+[Install]
+WantedBy=multi-user.target
