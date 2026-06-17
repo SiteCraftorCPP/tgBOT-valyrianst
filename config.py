@@ -29,12 +29,22 @@ class Settings(BaseSettings):
         return [int(x.strip()) for x in self.ADMIN_IDS.split(",") if x.strip()]
 
     @property
-    def report_channel_id(self) -> int | None:
-        """ID Telegram-канала для отправки отчётов о диагностике."""
+    def report_channel_target(self) -> str | int | None:
+        """Канал для отчётов: @username или числовой ID (-100...)."""
         raw = (self.REPORT_CHANNEL_ID or "").strip()
         if not raw:
             return None
+        if raw.startswith("@"):
+            return raw
         return int(raw)
+
+    @property
+    def report_channel_id(self) -> int | None:
+        """Числовой ID канала (если задан @username — None)."""
+        target = self.report_channel_target
+        if isinstance(target, int):
+            return target
+        return None
 
     @property
     def telegram_proxy_url(self) -> str | None:

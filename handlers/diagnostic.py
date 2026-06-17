@@ -176,24 +176,51 @@ async def _show_last_results(
 
 async def _send_report_to_channel(message: Message, result: dict, session_id: int) -> None:
     """Отправить полный отчёт в Telegram-канал."""
-    channel_id = settings.report_channel_id
-    if not channel_id:
+    channel = settings.report_channel_target
+    if not channel:
         logger.warning("REPORT_CHANNEL_ID не задан — отчёт не отправлен (сессия #%s)", session_id)
         return
 
     report = format_teacher_report(result)
     text = "📥 <b>Новая диагностика</b>\n\n" + report
     try:
-        await message.bot.send_message(channel_id, text)
+        for chunk in _split_message(text):
+            await message.bot.send_message(channel, chunk)
         voice = result.get("voice_file_link")
         if voice and os.path.exists(voice):
             await message.bot.send_voice(
-                channel_id,
+                channel,
                 FSInputFile(voice),
                 caption=f"🎙️ Запись студента (сессия #{session_id})",
             )
-    except Exception:
-        logger.exception("Не удалось отправить отчёт в канал %s", channel_id)
+        logger.info("Отчёт сессии #%s отправлен в канал %s", session_id, channel)
+    except Exception as exc:
+        me = await message.bot.get_me()
+        logger.error(
+            "Не удалось отправить отчёт в канал %s: %s. "
+            "Добавьте @%s (id=%s) в канал как администратора с правом публиковать сообщения.",
+            channel,
+            exc,
+            me.username,
+            me.id,
+        )
+
+
+def _split_message(text: str, limit: int = 4096) -> list[str]:
+    """Разбить длинный текст под лимит Telegram."""
+    if len(text) <= limit:
+        return [text]
+    parts: list[str] = []
+    while text:
+        if len(text) <= limit:
+            parts.append(text)
+            break
+        cut = text.rfind("\n", 0, limit)
+        if cut <= 0:
+            cut = limit
+        parts.append(text[:cut])
+        text = text[cut:].lstrip("\n")
+    return parts
 
 
 async def _finish(message: Message, state: FSMContext) -> None:

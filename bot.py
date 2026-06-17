@@ -8,6 +8,7 @@ from aiogram import Bot, Dispatcher
 from aiogram.client.default import DefaultBotProperties
 from aiogram.client.session.aiohttp import AiohttpSession
 from aiogram.enums import ParseMode
+from aiogram.exceptions import TelegramBadRequest
 from aiogram.fsm.storage.memory import MemoryStorage
 
 from config import get_settings
@@ -39,6 +40,35 @@ def build_bot(settings) -> Bot:
     )
 
 
+async def _verify_report_channel(bot: Bot, settings) -> None:
+    """Проверить доступ бота к каналу отчётов при старте."""
+    target = settings.report_channel_target
+    if not target:
+        logger.warning("REPORT_CHANNEL_ID не задан — отчёты в канал отключены")
+        return
+
+    me = await bot.get_me()
+    try:
+        chat = await bot.get_chat(target)
+        logger.info(
+            "Канал отчётов OK: «%s» (id=%s). Бот @%s",
+            chat.title or chat.username or target,
+            chat.id,
+            me.username,
+        )
+    except TelegramBadRequest as exc:
+        logger.error(
+            "Канал %s недоступен: %s. "
+            "Добавьте @%s (id=%s) в канал как администратора "
+            "с правом «Публиковать сообщения». "
+            "Либо укажите @username канала в REPORT_CHANNEL_ID.",
+            target,
+            exc.message,
+            me.username,
+            me.id,
+        )
+
+
 async def main() -> None:
     acquire_single_instance()
     settings = get_settings()
@@ -62,6 +92,7 @@ async def main() -> None:
 
     me = await bot.get_me()
     logger.info("Бот запущен: @%s (id=%s)", me.username, me.id)
+    await _verify_report_channel(bot, settings)
 
     try:
         await bot.delete_webhook(drop_pending_updates=True)
