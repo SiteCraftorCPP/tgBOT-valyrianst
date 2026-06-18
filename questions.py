@@ -32,7 +32,7 @@ PHONETICS: dict[str, list[dict]] = {
             "id": "ph_a1_mat",
             "type": "audio",
             "zone": "fonetika",
-            "audio": "Мат_Мать.mp3",
+            "audio": "audio_01.mp3",
             "prompt": "🎧 Задание 1.1\nПрослушайте слово и выберите правильный вариант написания.",
             "options": [
                 {"text": "Мат", "correct": False},
@@ -43,7 +43,7 @@ PHONETICS: dict[str, list[dict]] = {
             "id": "ph_a1_byt",
             "type": "audio",
             "zone": "fonetika",
-            "audio": "Быт_Быть.mp3",
+            "audio": "audio_02.mp3",
             "prompt": "🎧 Задание 1.2\nПрослушайте слово и выберите правильный вариант написания.",
             "options": [
                 {"text": "Быт", "correct": False},
@@ -54,7 +54,7 @@ PHONETICS: dict[str, list[dict]] = {
             "id": "ph_a1_mil",
             "type": "audio",
             "zone": "fonetika",
-            "audio": "Мил_Мыл.mp3",
+            "audio": "audio_03.mp3",
             "prompt": "🎧 Задание 1.3\nПрослушайте слово. Какой звук вы услышали?",
             # ПРИМЕЧАНИЕ: при необходимости поменяйте правильный вариант под аудиофайл.
             "options": [
@@ -68,7 +68,7 @@ PHONETICS: dict[str, list[dict]] = {
             "id": "ph_a2_moloko",
             "type": "audio",
             "zone": "fonetika",
-            "audio": "[малако].mp3",
+            "audio": "audio_04.mp3",
             "prompt": "🎧 Задание 2.1\nПослушайте, как слово звучит в обычной русской речи. "
                       "Выберите правильный вариант написания.",
             "options": [
@@ -80,7 +80,7 @@ PHONETICS: dict[str, list[dict]] = {
             "id": "ph_a2_derevo",
             "type": "audio",
             "zone": "fonetika",
-            "audio": "[дерево].mp3",
+            "audio": "audio_05.mp3",
             "prompt": "🎧 Задание 2.2\nВыберите правильный вариант написания.",
             "options": [
                 {"text": "Дерево", "correct": True},
@@ -91,7 +91,7 @@ PHONETICS: dict[str, list[dict]] = {
             "id": "ph_a2_korova",
             "type": "audio",
             "zone": "fonetika",
-            "audio": "[карова].mp3",
+            "audio": "audio_06.mp3",
             "prompt": "🎧 Задание 2.3\nВыберите правильный вариант написания.",
             "options": [
                 {"text": "Корова", "correct": True},
@@ -104,7 +104,7 @@ PHONETICS: dict[str, list[dict]] = {
             "id": "ph_b1_syr",
             "type": "audio",
             "zone": "fonetika",
-            "audio": "[Сыыр].mp3",
+            "audio": "audio_07.mp3",
             "prompt": "🎧 Задание 3.1\nПрослушайте слово и выберите правильный вариант.",
             "options": [
                 {"text": "Сыр", "correct": True},
@@ -115,7 +115,7 @@ PHONETICS: dict[str, list[dict]] = {
             "id": "ph_b1_intonation",
             "type": "audio",
             "zone": "fonetika",
-            "audio": "Он пришел вопрос.mp3",
+            "audio": "audio_08.mp3",
             "prompt": "🎧 Задание 3.2\nПрослушайте предложение. Это утверждение или вопрос?",
             "options": [
                 {"text": "Он пришёл.", "correct": False},
@@ -131,7 +131,7 @@ STRESS: list[dict] = [
         "id": "ph_stress_zvonit",
         "type": "audio",
         "zone": "fonetika",
-        "audio": "ЗвонИт.mp3",
+        "audio": "audio_09.mp3",
         "prompt": "🎧 Задание 4.1\nПрослушайте слово. На какой слог падает ударение?",
         "options": [
             {"text": "На первый слог (звОнит)", "correct": False},
